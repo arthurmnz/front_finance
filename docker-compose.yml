@@ -1,10 +1,12 @@
+name: ${PROJECT_NAME:-finance-front}
+
 services:
   front:
     build:
       context: .
       args:
         VITE_API_URL: ${VITE_API_URL:-}
-    container_name: finance_front
+    container_name: ${PROJECT_NAME:-finance-front}
     restart: always
     ports:
-      - "127.0.0.1:3000:3000"
+      - "${FRONT_BIND_IP:-127.0.0.1}:${FRONT_PORT:-3000}:3000"
